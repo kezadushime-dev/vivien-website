@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niyindorera Vivien - Software Engineer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS STYLES - LUXELOOK Inspired */
+        :root {
+            --bg-light: #f8f8f8; /* Main background */
+            --bg-accent: #f5ede6; /* Soft beige for hero/pitch */
+            --text-dark: #333333;
+            --text-medium: #666666;
+            --accent-color: #a0525d; /* Muted Rose/Brown accent */
+            --border-color: #e0e0e0;
+            --max-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            padding-top: 80px; /* Space for fixed header */
+        }
+
+        /* --- Global Styles --- */
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            min-height: 80vh;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: left;
+            margin-bottom: 40px;
+            color: var(--text-dark);
+            border-left: 5px solid var(--accent-color);
+            padding-left: 20px;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        /* --- Navigation Bar (Minimalist Fixed) --- */
+
+        header {
+            background-color: var(--bg-light);
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 35px;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links .btn-signup {
+            background-color: var(--accent-color);
+            color: var(--bg-light);
+            padding: 8px 18px;
+            border-radius: 4px;
+            margin-left: 35px;
+            transition: background-color 0.3s;
+        }
+        .nav-links .btn-signup:hover {
+             background-color: #8c4751;
+        }
+
+        /* --- Hero Section (Introduction) --- */
+
+        #hero {
+            background-color: var(--bg-accent); 
+            display: flex;
+            align-items: center;
+            text-align: left;
+            min-height: 50vh; 
+            padding: 120px 0;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            line-height: 1.1;
+            border-left: none;
+            padding-left: 0;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--bg-light);
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background-color: #8c4751;
+        }
+
+        /* --- Pitch Section (Now integrated into Hero) --- */
+        /* Keeping pitch content but removing separate section for cleaner look */
+
+        /* --- About Me Section (Two Columns) --- */
+
+        #about {
+            background-color: var(--bg-light);
+            padding-top: 60px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr; /* 1/3 and 2/3 column layout */
+            gap: 50px;
+            align-items: flex-start;
+        }
+        
+        .about-grid h2 {
+            grid-column: 1 / -1; /* Header spans both columns */
+            text-align: center;
+            border-left: none;
+        }
+
+        .profile-card {
+            background-color: var(--bg-accent);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--accent-color);
+        }
+
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.9;
+        }
+
+        .about-text {
+            padding: 10px 0;
+        }
+
+        .about-text p {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            border-left: 3px solid var(--border-color);
+            padding-left: 15px;
+            line-height: 1.7;
+        }
+
+        /* --- Portfolio Section (The Core Redesign) --- */
+
+        #portfolio {
+            background-color: var(--bg-accent);
+            padding: 60px 0;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: var(--bg-light);
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border-color);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 200px;
+            background-color: var(--border-color); /* Placeholder color */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+        
+        /* Placeholder for actual image/screenshot */
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .project-content p {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            color: var(--text-medium);
+        }
+
+        .project-content a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: block; 
+            margin-top: 8px;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .project-content a:hover {
+            color: var(--text-dark);
+        }
+        
+        /* --- Contact Section --- */
+
+        #contact {
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-medium);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .contact-item:hover i {
+            transform: scale(1.1);
+        }
+
+        .contact-item a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--bg-accent);
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#hero" class="logo">NIYINDORERA Vivien <span style="color: var(--accent-color);">.DEV</span></a>
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#portfolio">Portfolio</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#contact" class="btn-signup">Hire Me</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="container">
+        <div class="hero-content">
+            <h1>Polish Your <span>Software Engineering</span> Profile.</h1>
+            <p>
+                I am a **DevOps-focused Software Engineer** who builds, ships, and secures applications across platforms. I specialize in maximizing development velocity through robust CI/CD pipelines, containerization (Docker/Kubernetes), and cloud-native services. I turn complex deployments into seamless, automated systems.
+            </p>
+            <a href="#portfolio" class="btn-primary">View My Portfolio</a>
+            <a href="#contact" style="margin-left: 20px; color: var(--text-dark);" >Contact Me</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>2 About Me</h2>
+            <div class="about-grid">
+                
+                <div class="profile-card">
+                    <div class="profile-pic">
+                        <img src="https://i.pinimg.com/1200x/9a/71/2c/9a712c6b24adb70d34938600db5bed59.jpg" alt="Profile Picture">
+                    </div>
+                    <h3>Niyindorera Vivien]</h3>
+                    <p style="color: var(--accent-color); font-weight: 500;">DevOps & Mobile Specialist</p>
+                </div>
+
+                <div class="about-text">
+                    <p>
+                        My expertise lies at the critical intersection of development and operations, leveraging cutting-edge technologies like **Go (Golang)** for infrastructure tooling, and **Python** for complex automation. I am passionate about crafting highly available, fault-tolerant infrastructure as code (IaC) using **Terraform** and **Ansible**. My commitment is to stability, security, and achieving 'zero-downtime' deployments on cloud platforms like **AWS EKS**.
+                    </p>
+                    <p>
+                        In mobile development, I utilize **React Native and Expo** to deliver native-quality user experiences across iOS and Android. I manage the entire mobile release lifecycle, including automated testing via **GitHub Actions** and ensuring seamless store submission.
+                    </p>
+                    <p>
+                        I focus heavily on observability, implementing centralized monitoring and logging solutions like **Prometheus and Grafana** to ensure system health and drive proactive improvement. I believe in transparency, clear documentation, and continuous learning.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <h2># Portfolio</h2>
+            <div class="portfolio-grid">
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://i.pinimg.com/736x/e7/b3/0b/e7b30b4b42cafc8c804497c155bb6c61.jpg" alt="Smart Mobility Stick Screenshot">
+                    </div>
+                    <div class="project-content">
+                        <h3>Smart Mobility Stick (IoT/Embedded)</h3>
+                        <p>An innovative assistive device leveraging IoT sensors for inclusive navigation. Features include slope/obstacle detection, emergency alerts, and multilingual voice guidance tailored for challenging terrain.</p>
+                        <a href="https://www.canva.com/design/DAG4VW9uWuA/mvr94KVfg2PvX0TDs1mnvQ/edit?utm_content=DAG4VW9uWuA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank">
+                            View Project Presentation <i class="fas fa-external-link-alt"></i>
+                        </a>
+                        <a href="https://youtu.be/FdAKSRsonU4" target="_blank">
+                            Watch Video: presentation of Umucyo mobility system <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://i.pinimg.com/736x/de/61/5e/de615e8da87828121a92e12453c03e98.jpg" alt="Mobile App Screenshot">
+                    </div>
+                    <div class="project-content">
+                        <h3>Cross-Platform Mobile App (React Native)</h3>
+                        <p>Developed a secure finance tracking application using **React Native and Firebase**. Features include biometric authentication, offline sync capabilities, and successful deployment to both App Store and Google Play.</p>
+                        <a href="#">View Demo Reel <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://i.pinimg.com/736x/97/69/76/976976be474f517b8a6dfcff8c04e6d9.jpg" alt="IaC Diagram Screenshot">
+                    </div>
+                    <div class="project-content">
+                        <h3>Automated Disaster Recovery Setup</h3>
+                        <p>Scripted a fully redundant, active-passive infrastructure using **Ansible and CloudFormation/Terraform**. Achieved RTO of under 10 minutes for core services by automating failover and DNS routing.</p>
+                        <a href="#">Read Architecture Review <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px; color: var(--text-medium);">
+                I am actively seeking innovative roles and collaborative opportunities. Let's start a conversation.
+            </p>
+            <a href="mailto:your.email@example.com" class="btn-primary" style="padding: 15px 40px;">
+                Send Me An Email
+            </a>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:Niyindoreravivien@example.com">your.email@example.com</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <a href="https://linkedin.com/in/niyindoreravivien" target="_blank">LinkedIn Profile</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <a href="https://github.com/yourusername" target="_blank">GitHub Profile</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            &copy; 2025 Your Name. Software Engineer.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Only apply to internal links, not external ones
+                    if (this.hash && !this.classList.contains('btn-signup')) { 
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href');
+                        document.querySelector(targetId).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            console.log("Portfolio website loaded successfully.");
+        });
+    </script>
+</body>
+</html>
